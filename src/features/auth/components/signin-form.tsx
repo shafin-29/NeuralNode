@@ -41,14 +41,6 @@ const signinSchema = z.object({
 
 type SigninFormValues = z.infer<typeof signinSchema>;
 
-const BrandMark = ({ className }: { className?: string }) => {
-  return (
-    <svg viewBox="0 0 24 24" fill="#000" aria-hidden className={className}>
-      <path d="M18.23 19.77 16.26 19.77 12.02 8.48 10.7 12.02 12.02 15.51 12.71 13.79 13.97 17.14 13.01 19.77 10.99 19.77 6.78 8.5 2.57 19.77 0.01 19.77 5.77 4.24 7.79 4.24 9.42 8.48 11.04 4.24 13.03 4.24 14.63 8.48 16.21 4.24 18.77 4.24 15.91 11.97 17.24 15.51 21.43 4.24 24 4.24ZM5.28 19.77 7.47 13.82 8.73 17.14 7.79 19.77Z" />
-    </svg>
-  );
-};
-
 // Inline password input
 const PasswordField = ({
   className,
@@ -62,6 +54,7 @@ const PasswordField = ({
         <InputGroupButton
           type="button"
           size="icon-sm"
+          className="size-7 rounded-full"
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
           onClick={() => setVisible((v) => !v)}
@@ -129,7 +122,17 @@ export function SigninForm() {
             data-slot="signin-header"
             className="flex flex-col items-center gap-3 border-b border-border px-6 pb-4 pt-5"
           >
-            <BrandMark className={cn(ENTER, "size-7 text-foreground")} />
+            <Link href={"/"} className="flex items-center gap-2 self-center font-medium text-primary">
+              <Image
+                src="/logos/logo.svg"
+                alt="Your brand name"
+                width={56}
+                height={56}
+                priority
+                className={cn(ENTER, "size-8 object-contain")}
+              />
+              NeuralNode
+            </Link>
             <div className="flex flex-col items-center gap-1 text-center">
               <h1
                 style={stagger(1)}
