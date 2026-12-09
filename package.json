@@ -9,6 +9,7 @@
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "format": "biome format --write",
+    "inngest:dev": "inngest-cli dev",
     "postinstall": "prisma skills sync || exit 0"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "date-fns": "^4.4.0",
     "dotenv": "^18.0.10",
     "embla-carousel-react": "^8.6.0",
+    "inngest": "^4.27.0",
     "input-otp": "^1.5.0",
     "lucide-react": "^1.73.0",
     "next": "15.5.4",
@@ -51,6 +53,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "inngest-cli": "^1.53.0",
     "prisma": "^7.10.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
