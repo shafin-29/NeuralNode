@@ -9,6 +9,8 @@ const Page = () => {
   const queryClient = useQueryClient();
   const { data } = useQuery(trpc.getWorkflows.queryOptions());
 
+  const testAI = useMutation(trpc.testAI.mutationOptions());
+
   const create = useMutation(trpc.createWorkflow.mutationOptions({
     onSuccess: () => {
       queryClient.invalidateQueries(trpc.getWorkflows.queryOptions())
@@ -21,6 +23,9 @@ const Page = () => {
       <div>
       {JSON.stringify(data, null, 2)}
       </div>
+      <Button disabled={testAI.isPending} onClick={() => testAI.mutate()}>
+        Test AI
+      </Button>
       <Button disabled={create.isPending} onClick={() => create.mutate()}>
         Create Workflow
       </Button>
