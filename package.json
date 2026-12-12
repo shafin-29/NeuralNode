@@ -21,6 +21,7 @@
     "@openrouter/ai-sdk-provider": "^3.1.0",
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@sentry/nextjs": "^11.27.0",
     "@shadcn/react": "^0.3.1",
     "@tanstack/react-query": "^5.108.1",
     "@trpc/client": "^11.29.5",
